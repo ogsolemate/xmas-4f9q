@@ -162,7 +162,7 @@ function openDoor(n, el) {
   var tag, text;
   if (d.type === "meet") {
     tag = isToday ? "Today's surprise" : "A surprise from me";
-    text = d.text || (isToday ? "Today's surprise is with me. Ask me for it when we meet." : "This one is with me. Ask me for it when we meet.");
+    text = d.text || (isToday ? "Today's surprise is with me. Kiss me to unlock." : "This one is with me. Kiss me to unlock.");
   } else if (d.type === "voucher") {
     tag = "A voucher for you"; text = d.text || "A treat for you, whenever you feel like it.";
   } else if (d.type === "bonus") {
