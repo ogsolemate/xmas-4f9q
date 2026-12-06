@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Food Advent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one centred column, a photographed wall hanging with tappable doors laid over it; a tapped door swaps it for a message card */
+  --wall:#ecddc6;
+  --ink:#7a1f26;
+  --red:#b3261e;
+  --paper:#f7efdc;
+  --line:#d9c9a8;
+  --soft:#8a6a43;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Nunito Sans",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--wall);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:min(100%,max(430px,calc((100vh - 140px) / 1.2296 + 16px)));margin:0 auto;padding:16px 8px 36px}
+h1{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.1;margin:0 0 2px;text-align:center;text-wrap:balance}
+.sub{margin:0 0 8px;text-align:center;color:var(--soft);font-size:14px}
+.wrap{position:relative;width:100%;padding-bottom:122.96%;container-type:inline-size;margin-bottom:22px}
+.wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 3%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 3%);mask-composite:intersect}
+.dowel{position:absolute;left:9%;right:9%;bottom:-1.4cqw;height:2.8cqw;border-radius:99px;background:#a17a4c;box-shadow:inset 0 -0.5cqw 0 #8a6538}
+.door{position:absolute;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:2.4cqw;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.door:hover{outline:0.5cqw solid rgba(122,31,38,.35)}
+.door:focus-visible{outline:0.7cqw solid var(--ink);outline-offset:0.4cqw}
+.door:active{transform:scale(.985)}
+.num{position:absolute;transform:translate(-50%,-50%);font-family:var(--display);font-weight:600;font-size:4cqw;line-height:1;color:var(--ink);pointer-events:none}
+.door.today{outline:0.9cqw solid var(--red);outline-offset:0.3cqw}
+.door.today .num{color:var(--red);font-size:4.8cqw}
+.door.opened .num{display:none}
+.heart{position:absolute;transform:translate(-50%,-50%);width:5.2cqw;height:5.2cqw;pointer-events:none}
+.door.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.2cqw)}75%{transform:translateX(1.2cqw)}}
+.merry{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:1.2cqw;font-family:var(--display);font-weight:600;font-size:3.9cqw;line-height:1.15;color:var(--ink);padding:1cqw}
+.note{min-height:22px;margin:0;text-align:center;color:var(--soft);font-size:14px}
+.range{margin:12px 0 0;text-align:center;color:var(--soft);font-size:13px}
+.card{display:none;text-align:center;padding:36px 8px 0;max-width:430px;margin:0 auto}
+.card.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dlabel{font-size:15px;color:var(--soft);margin:0 0 8px}
+.big{font-family:var(--display);font-size:92px;line-height:1;font-weight:600;margin:0 0 26px;color:var(--red)}
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 18px;margin:0 6px}
+.tag{display:inline-block;background:var(--red);color:var(--paper);font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin:0 0 12px}
+.msg p{margin:0;font-size:21px;line-height:1.45;color:var(--ink);font-family:var(--display);font-weight:600}
+.back{margin:24px auto 0;display:block;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:10px;padding:10px 22px;font:600 14px var(--body);cursor:pointer}
+.back:hover{background:var(--paper)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.door.shake,.card.show{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="calendar">
+    <h1>19 days of good food</h1>
+    <p class="sub">for you, with love</p>
+    <div class="wrap" id="wrap">
+      <img src="board_full.jpg" alt="A wall hanging of small fabric bags and boxes, each with a blank tag, hung from a pine branch with a red velvet bow">
+      <div class="dowel"></div>
+    </div>
+    <p class="note" id="note" role="status" aria-live="polite"></p>
+    <p class="range">Mon 7 to Fri 25 Dec</p>
+  </section>
+  <section class="card" id="card" aria-live="polite">
+    <p class="dlabel" id="dlabel"></p>
+    <p class="big" id="dnum"></p>
+    <div class="msg"><span class="tag" id="dtag"></span><p id="dtext"></p></div>
+    <button class="back" id="back" type="button">Back to the calendar</button>
+  </section>
+</main>
+<script>
+/* To update the calendar, edit DOORS below. type: "meet" (handed over in person), "voucher", "meal". Leave a day out and it reads "on its way". */
+var YEAR = 2026, MONTH = 12, FIRST = 7, LAST = 26;
+var DOORS = {
+  7:  { type: "meet" },
+  8:  { type: "meet" },
+  9:  { type: "meet" },
+  10: { type: "meet" },
+  11: { type: "meet" },
+  19: { type: "meal", text: "A special meal, just the two of us. More soon." },
+  24: { type: "meal", text: "A special meal, just the two of us. More soon." },
+  26: { type: "bonus", text: "Nothing left, haha." }
+};
+/* Door positions on the photo, in photo pixels (1568 wide, 1928 tall): [left, top, right, bottom, tagX, tagY] */
+var IMG_W = 1568, IMG_H = 1928;
+var BOXES = [
+  [205,365,490,650,340,520],[520,355,795,665,676,550],[820,375,1070,650,940,535],[1105,360,1390,655,1252,550],
+  [200,685,490,975,340,850],[520,705,785,975,628,880],[805,685,1085,980,945,865],[1105,705,1385,975,1242,855],
+  [200,1010,480,1300,342,1195],[515,1035,775,1300,647,1205],[800,1035,1080,1310,940,1190],[1100,1030,1390,1315,1248,1220],
+  [195,1340,475,1610,283,1535],[495,1345,780,1620,642,1505],[805,1360,1085,1620,945,1505],[1120,1365,1395,1625,1262,1530],
+  [175,1645,470,1905,325,1815],[500,1660,765,1915,628,1815],[795,1660,1080,1925,953,1820],[1125,1665,1395,1920,1255,1800]
+];
+var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function todayKey() {
+  var m = /^#day-(\d{4})-(\d{2})-(\d{2})$/.exec(location.hash);
+  if (m) return +m[1] * 10000 + +m[2] * 100 + +m[3];
+  var d = new Date();
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+}
+function keyOf(n) { return YEAR * 10000 + MONTH * 100 + n; }
+
+var opened = {};
+try { opened = JSON.parse(localStorage.getItem("goodfood-opened") || "{}"); } catch (e) { opened = {}; }
+function saveOpened() { try { localStorage.setItem("goodfood-opened", JSON.stringify(opened)); } catch (e) {} }
+
+var HEART = '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.5 4.5 7.5 6.8 4.8 10.5 5.5 12 8.2 13.5 5.5 17.2 4.8 19.5 7.5 22 10.5 20 15 12 21Z" fill="#b3261e"/></svg>';
+var wrap = document.getElementById("wrap");
+var note = document.getElementById("note");
+var cal = document.getElementById("calendar");
+var card = document.getElementById("card");
+
+function pctX(v) { return (v / IMG_W * 100) + "%"; }
+function pctY(v) { return (v / IMG_H * 100) + "%"; }
+function dateName(n) { return DAYS[new Date(YEAR, MONTH - 1, n).getDay()]; }
+
+function render() {
+  var tk = todayKey();
+  Array.prototype.slice.call(wrap.querySelectorAll(".door,.merry")).forEach(function (e) { e.remove(); });
+  for (var i = 0; i < BOXES.length; i++) {
+    (function (i) {
+      var n = FIRST + i, bx = BOXES[i], k = keyOf(n);
+      var b = document.createElement("button");
+      b.type = "button";
+      var cls = "door";
+      if (k === tk && !opened[n]) cls += " today";
+      if (opened[n]) cls += " opened";
+      b.className = cls;
+      b.style.left = pctX(bx[0]); b.style.top = pctY(bx[1]);
+      b.style.width = pctX(bx[2] - bx[0]); b.style.height = pctY(bx[3] - bx[1]);
+      b.setAttribute("aria-label", "Door " + n + (k > tk ? ", locked" : opened[n] ? ", opened" : ", ready to open"));
+      var lx = ((bx[4] - bx[0]) / (bx[2] - bx[0]) * 100) + "%";
+      var ly = ((bx[5] - bx[1]) / (bx[3] - bx[1]) * 100) + "%";
+      var num = document.createElement("span");
+      num.className = "num"; num.textContent = n; num.style.left = lx; num.style.top = ly;
+      b.appendChild(num);
+      if (opened[n]) { b.insertAdjacentHTML("beforeend", HEART); var h = b.lastChild; h.style.left = lx; h.style.top = ly; }
+      b.addEventListener("click", function () { openDoor(n, b); });
+      wrap.appendChild(b);
+    })(i);
+  }
+}
+
+function openDoor(n, el) {
+  var tk = todayKey(), k = keyOf(n);
+  if (k > tk) {
+    note.textContent = "Not yet. This one opens on " + dateName(n).slice(0, 3) + " " + n + " Dec.";
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    return;
+  }
+  var d = DOORS[n] || { type: "soon" };
+  var isToday = k === tk;
+  var tag, text;
+  if (d.type === "meet") {
+    tag = isToday ? "Today's surprise" : "A surprise from me";
+    text = d.text || (isToday ? "Today's surprise is with me. Ask me for it when we meet." : "This one is with me. Ask me for it when we meet.");
+  } else if (d.type === "voucher") {
+    tag = "A voucher for you"; text = d.text || "A treat for you, whenever you feel like it.";
+  } else if (d.type === "bonus") {
+    tag = "Bonus door"; text = d.text || "Nothing left, haha.";
+  } else if (d.type === "meal") {
+    tag = "A special meal"; text = d.text || "A special meal, just the two of us. More soon.";
+  } else {
+    tag = "On its way"; text = "Something good is on its way.";
+  }
+  document.getElementById("dlabel").textContent = dateName(n) + " " + n + " " + MONTHS[MONTH - 1];
+  document.getElementById("dnum").textContent = n;
+  document.getElementById("dtag").textContent = tag;
+  document.getElementById("dtext").textContent = text;
+  opened[n] = true; saveOpened();
+  cal.style.display = "none";
+  card.classList.add("show");
+  window.scrollTo(0, 0);
+  document.getElementById("back").focus();
+}
+
+document.getElementById("back").addEventListener("click", function () {
+  card.classList.remove("show");
+  cal.style.display = "";
+  note.textContent = "";
+  render();
+  window.scrollTo(0, 0);
+});
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
